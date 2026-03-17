@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Usman Digital Studio</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+padding:15px;
+background:#111;
+}
+
+nav button{
+padding:8px 15px;
+background:#222;
+color:white;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#00c3ff;
+color:black;
+}
+
+.section{
+display:none;
+padding:20px;
+}
+
+.active{
+display:block;
+}
+
+/* HOME GRID */
+
+.home-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+}
+
+.home-grid img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.home-grid img:hover{
+transform:scale(1.1);
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+background:#111;
+border-radius:10px;
+overflow:hidden;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+cursor:pointer;
+}
+
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:6px 12px;
+background:#00c3ff;
+color:black;
+border-radius:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+/* FORM */
+
+form{
+display:flex;
+flex-direction:column;
+gap:10px;
+max-width:400px;
+margin:auto;
+}
+
+input, textarea{
+padding:10px;
+border:none;
+border-radius:5px;
+}
+
+/* LIGHTBOX */
+
+#lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+#lightbox img{
+max-width:90%;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('portfolio')">Portfolio</button>
+<button onclick="show('sale')">Products</button>
+<button onclick="show('order')">Order</button>
+<button onclick="show('contact')">Contact</button>
+</nav>
+
+<!-- HOME -->
+<div style="
+height:90vh;
+background:url('https://picsum.photos/1600/900?business') center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:white;
+">
+
+<h1 style="font-size:40px;">Usman Digital Studio</h1>
+
+<p style="font-size:18px;">Graphics • Websites • Data Entry</p>
+
+<a href="#sale" style="
+margin-top:10px;
+padding:8px 15px;
+background:#00c3ff;
+color:black;
+text-decoration:none;
+border-radius:20px;
+font-size:14px;
+">
+View Services
+</a>
+
+</div>
+<section id="home" class="section active">
+
+<h2>Our Work Showcase</h2>
+
+<div class="home-grid">
+
+<img src="https://picsum.photos/200?1" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?2" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?3" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?4" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?5" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?6" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?7" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?8" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?9" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?10" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?11" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?12" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?13" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?14" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?15" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?16" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?17" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?18" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?19" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?20" onclick="openImg(this.src)">
+
+</div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio" class="section">
+
+<h2>Portfolio</h2>
+
+<div class="cards">
+
+<img src="https://picsum.photos/200?21" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?22" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?23" onclick="openImg(this.src)">
+<img src="https://picsum.photos/200?24" onclick="openImg(this.src)">
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="sale" class="section">
+
+<h2>Products For Sale</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://picsum.photos/200?30" onclick="openImg(this.src)">
+<h3>Website Design</h3>
+<p>$20</p>
+<a class="btn" href="https://wa.me/923308270097" target="_blank">Buy</a>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/200?31" onclick="openImg(this.src)">
+<h3>Logo Design</h3>
+<p>$10</p>
+<a class="btn" href="https://wa.me/923308270097" target="_blank">Buy</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- ORDER -->
+
+<section id="order" class="section">
+
+<h2>Place Order</h2>
+
+<form>
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<textarea placeholder="Order details"></textarea>
+<button class="btn">Submit</button>
+</form>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="section">
+
+<h2>Contact</h2>
+
+<p>📞 03308270097</p>
+<p>📧 hafizusmansharazi@gmail.com</p>
+
+<a class="btn" href="https://wa.me/923308270097" target="_blank">
+WhatsApp
+</a>
+
+</section>
+
+<footer>
+<p>© Usman Digital Studio</p>
+</footer>
+
+<!-- LIGHTBOX -->
+
+<div id="lightbox" onclick="closeImg()">
+<img id="imgbox">
+</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"))
+document.getElementById(id).classList.add("active")
+}
+
+function openImg(src){
+document.getElementById("lightbox").style.display="flex"
+document.getElementById("imgbox").src=src
+}
+
+function closeImg(){
+document.getElementById("lightbox").style.display="none"
+}
+
+</script>
+
+</body>
+</html>
